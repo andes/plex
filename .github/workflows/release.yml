@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # necesario para gh-pages y semantic-release (github plugin)
+  contents: write   # necesario para gh-pages
   packages: read
 
 jobs:
@@ -13,15 +13,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0   # semantic-release necesita el historial/tags
-
       - name: Use Node.js 18
         uses: actions/setup-node@v4
         with:
           node-version: '18'
           cache: 'npm'
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install deps
         run: npm ci
@@ -41,10 +37,3 @@ jobs:
           # se puede cambiar a secrets.DEPLOY_TOKEN para uso de token propio
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: dist/doc
-
-      # publicación a npm/gitHub releases con semantic-release
-      - name: semantic-release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # (o DEPLOY_TOKEN) 
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx semantic-release

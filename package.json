@@ -112,28 +112,5 @@
         "package.json",
         "README.md",
         "LICENSE"
-    ],
-    "release": {
-        "branches": [
-            {
-                "name": "master"
-            },
-            {
-                "name": "beta",
-                "prerelease": true
-            }
-        ],
-        "plugins": [
-            "@semantic-release/commit-analyzer",
-            "@semantic-release/release-notes-generator",
-            [
-                "@semantic-release/npm",
-                {
-                    "pkgRoot": "dist"
-                }
-            ],
-            "@semantic-release/git",
-            "@semantic-release/github"
-        ]
-    }
+    ]
 }
